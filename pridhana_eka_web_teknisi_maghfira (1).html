@@ -1,0 +1,2025 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="PRIDHANA EKA">
+    <meta name="theme-color" content="#FFFFFF">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%23ffffff'/%3E%3Ccircle cx='90' cy='90' r='78' fill='none' stroke='%23580000' stroke-width='6'/%3E%3Crect x='46' y='36' width='15' height='104' fill='%23580000'/%3E%3Cpolygon points='52,62 102,37 154,62 102,87' fill='%23580000'/%3E%3Cpolygon points='74,62 102,48 130,62 102,76' fill='%23ffffff'/%3E%3Cpolygon points='90,62 102,56 114,62 102,68' fill='%23580000'/%3E%3Cpath d='M80,90 C70,110 75,132 102,132 L142,132' fill='none' stroke='%23580000' stroke-width='15'/%3E%3C/svg%3E">
+    <title>PRIDHANA EKA - Attendance Apps (MAGHFIRA)</title>
+    <link rel="canonical" href="./index-maghfira.html#/teknisi/maghfira">
+    <style>
+        /* =========================================================
+           DESIGN TOKENS & RESET (100% SELF-CONTAINED UNTUK iOS SAFARI)
+        ========================================================== */
+        :root {
+            --maroon: #580000;
+            --orange-primary: #D15B11;
+            --orange-dark: #A64602;
+            --brown-nav: #7C3608;
+            --bg-input: #EFEFEF;
+            --text-dark: #1A1A1A;
+            --text-muted: #666666;
+            --safe-top: env(safe-area-inset-top, 0px);
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100vh;
+            background-color: #E5E7EB;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Mencegah Safari iPhone melakukan auto-zoom saat mengetik */
+        input, textarea, select {
+            font-size: 16px !important;
+            font-family: inherit;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        button:active {
+            transform: scale(0.97);
+        }
+
+        /* =========================================================
+           SHELL APLIKASI MOBILE-FIRST
+        ========================================================== */
+        .app-shell {
+            width: 100%;
+            max-width: 440px;
+            min-height: 100vh;
+            margin: 0 auto;
+            background-color: #FFFFFF;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 28px rgba(0, 0, 0, 0.12);
+        }
+
+        .page {
+            display: none;
+            flex-direction: column;
+            flex: 1;
+            width: 100%;
+        }
+
+        .page.active {
+            display: flex;
+            animation: fadeIn 0.2s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0.4; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* =========================================================
+           HEADER BERANDA & LOGO RESMI PRIDHANA EKA
+        ========================================================== */
+        .home-header {
+            padding: calc(14px + var(--safe-top)) 18px 12px 18px;
+            background: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-logo {
+            width: 48px;
+            height: 48px;
+            flex-shrink: 0;
+        }
+
+        .brand-title {
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--maroon);
+            letter-spacing: 0.4px;
+            line-height: 1.15;
+        }
+
+        .brand-subtitle {
+            font-size: 13px;
+            font-weight: 500;
+            color: #333333;
+            margin-top: 2px;
+        }
+
+        .sync-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #065F46;
+            background: #ECFDF5;
+            padding: 5px 10px;
+            border-radius: 999px;
+            border: 1px solid #A7F3D0;
+        }
+
+        .sync-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #10B981;
+        }
+
+        /* =========================================================
+           BANNER CAROUSEL 4 SLIDE (FUJIFILM & WAKO)
+        ========================================================== */
+        .carousel-section {
+            padding: 4px 16px 10px 16px;
+            background: #FFFFFF;
+        }
+
+        .carousel-card {
+            width: 100%;
+            min-height: 146px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #FFFFFF 0%, #F4F5F7 100%);
+            border: 1px solid #EAEAEA;
+            padding: 18px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+            cursor: pointer;
+        }
+
+        .fujifilm-wordmark {
+            font-size: 32px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            color: #111111;
+            line-height: 1;
+            font-family: "Arial Black", Impact, sans-serif;
+        }
+
+        .fujifilm-wordmark span {
+            color: #9E0B42;
+        }
+
+        .fujifilm-tagline {
+            font-size: 14px;
+            font-weight: 700;
+            color: #222222;
+            margin-top: 6px;
+        }
+
+        .wako-badge {
+            width: 66px;
+            height: 66px;
+            background-color: #DC2626;
+            color: #FFFFFF;
+            font-weight: 800;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            flex-shrink: 0;
+            box-shadow: 0 3px 8px rgba(220, 38, 38, 0.25);
+        }
+
+        .slide-banner-alt {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .slide-pill {
+            display: inline-block;
+            width: fit-content;
+            background: var(--orange-primary);
+            color: #FFF;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+
+        .slide-heading {
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--maroon);
+        }
+
+        .slide-desc {
+            font-size: 12.5px;
+            color: #444;
+            line-height: 1.4;
+        }
+
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background-color: #CCCCCC;
+            transition: all 0.2s ease;
+        }
+
+        .dot.active {
+            background-color: var(--orange-primary);
+            transform: scale(1.15);
+        }
+
+        /* =========================================================
+           GREETING & SUBTEKS
+        ========================================================== */
+        .greeting-box {
+            padding: 12px 18px 8px 18px;
+            background: #FFFFFF;
+        }
+
+        .greeting-sub {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--orange-primary);
+        }
+
+        .greeting-name {
+            font-size: 16px;
+            font-weight: 800;
+            color: #111111;
+            margin-top: 2px;
+            text-transform: uppercase;
+        }
+
+        .greeting-info {
+            font-size: 11.5px;
+            color: #555555;
+            margin-top: 4px;
+            line-height: 1.35;
+        }
+
+        /* =========================================================
+           GRID MENU UTAMA (HANYA 3 IKON KOTAK ORANYE #D15B11)
+        ========================================================== */
+        .menu-container {
+            padding: 20px 18px calc(92px + var(--safe-bottom)) 18px;
+            background-color: #F7F7F7;
+            flex: 1;
+            border-top-left-radius: 22px;
+            border-top-right-radius: 22px;
+            margin-top: 6px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px 12px;
+        }
+
+        .menu-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 8px;
+        }
+
+        .menu-icon-box {
+            width: 70px;
+            height: 70px;
+            border-radius: 16px;
+            background-color: var(--orange-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 12px rgba(209, 91, 17, 0.28);
+            transition: transform 0.15s ease;
+        }
+
+        .menu-item:active .menu-icon-box {
+            transform: scale(0.94);
+        }
+
+        .menu-label {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #222222;
+            line-height: 1.25;
+            text-transform: uppercase;
+        }
+
+        /* =========================================================
+           BOTTOM NAVIGATION BAR (#7C3608)
+        ========================================================== */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 440px;
+            background-color: var(--brown-nav);
+            padding: 10px 8px calc(10px + var(--safe-bottom)) 8px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            border-top-left-radius: 18px;
+            border-top-right-radius: 18px;
+            box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.15);
+            z-index: 40;
+        }
+
+        .nav-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            color: rgba(255, 255, 255, 0.68);
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .nav-btn.active {
+            color: #FFFFFF;
+        }
+
+        /* =========================================================
+           MODAL POP-UP LAPORAN ONSITE
+        ========================================================== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 60;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+            animation: fadeIn 0.18s ease-out;
+        }
+
+        .modal-card {
+            width: 100%;
+            max-width: 360px;
+            background: #FFFFFF;
+            border-radius: 18px;
+            padding: 24px 20px 26px 20px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+            text-align: center;
+        }
+
+        .modal-title {
+            font-size: 16px;
+            font-weight: 800;
+            color: #111111;
+            margin-bottom: 22px;
+            letter-spacing: 0.3px;
+        }
+
+        .modal-action-btn {
+            width: 100%;
+            height: 54px;
+            border-radius: 12px;
+            background-color: var(--orange-primary);
+            color: #FFFFFF;
+            font-size: 14px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            padding: 0 18px;
+            gap: 14px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 10px rgba(209, 91, 17, 0.25);
+        }
+
+        .modal-action-btn:last-of-type {
+            margin-bottom: 0;
+        }
+
+        /* =========================================================
+           SUB-PAGES (LAPORAN BARU, RIWAYAT, ABSENSI, IZIN, PROFIL)
+        ========================================================== */
+        .subpage-header {
+            padding: calc(14px + var(--safe-top)) 16px 14px 16px;
+            background: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            border-bottom: 1px solid #F0F0F0;
+        }
+
+        .back-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background-color: var(--orange-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 6px rgba(209, 91, 17, 0.25);
+        }
+
+        .export-header-btn {
+            height: 36px;
+            padding: 0 11px;
+            border-radius: 9px;
+            background-color: #059669;
+            color: #FFFFFF;
+            font-size: 11.5px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            box-shadow: 0 2px 6px rgba(5, 150, 105, 0.25);
+        }
+
+        .subpage-title {
+            font-size: 16px;
+            font-weight: 800;
+            color: #111111;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .form-body {
+            padding: 16px 18px calc(32px + var(--safe-bottom)) 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            background: #FFFFFF;
+            flex: 1;
+        }
+
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .field-label {
+            font-size: 13.5px;
+            font-weight: 500;
+            color: #333333;
+        }
+
+        .input-box {
+            width: 100%;
+            height: 48px;
+            background-color: var(--bg-input);
+            border-radius: 11px;
+            padding: 0 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1.5px solid transparent;
+            transition: border-color 0.15s;
+        }
+
+        .input-box:focus-within {
+            border-color: var(--orange-primary);
+            background-color: #F6F6F6;
+        }
+
+        /* Kolom Terkunci Penuh (Tgl.Laporan, Jam Laporan, Lokasi GPS) */
+        .input-box.locked {
+            cursor: not-allowed;
+            user-select: none;
+            -webkit-user-select: none;
+            pointer-events: none;
+        }
+
+        .input-box input,
+        .input-box select {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: transparent;
+            color: #111111;
+            font-weight: 500;
+            outline: none;
+        }
+
+        .input-box.locked input {
+            pointer-events: none;
+            color: #111111;
+        }
+
+        .input-box input::placeholder {
+            color: #9E9E9E;
+            font-weight: 400;
+        }
+
+        /* Kotak Ambil Foto (Kamera Langsung Tanpa Galeri) */
+        .photo-dropzone {
+            width: 100%;
+            min-height: 185px;
+            border: 2px dashed #D0D0D0;
+            border-radius: 14px;
+            background: #FFFFFF;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            text-align: center;
+            margin-top: 2px;
+            cursor: pointer;
+        }
+
+        .photo-preview-box {
+            display: none;
+            position: relative;
+            width: 100%;
+            height: 205px;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 2px solid var(--orange-primary);
+            background: #F3F3F3;
+        }
+
+        .photo-preview-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-preview-actions {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            display: flex;
+            gap: 6px;
+        }
+
+        .btn-chip-orange {
+            background: var(--orange-primary);
+            color: #FFF;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 7px 13px;
+            border-radius: 8px;
+        }
+
+        .btn-chip-red {
+            background: #DC2626;
+            color: #FFF;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 7px 13px;
+            border-radius: 8px;
+        }
+
+        .btn-submit-main {
+            width: 100%;
+            height: 50px;
+            border-radius: 12px;
+            background-color: var(--orange-primary);
+            color: #FFFFFF;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-top: 6px;
+            box-shadow: 0 5px 14px rgba(209, 91, 17, 0.3);
+        }
+
+        .btn-submit-main:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* =========================================================
+           RIWAYAT LAPORAN CARDS
+        ========================================================== */
+        .history-list {
+            padding: 14px 16px calc(30px + var(--safe-bottom)) 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background: #F7F7F7;
+            flex: 1;
+        }
+
+        .report-card {
+            background: #FFFFFF;
+            border-radius: 14px;
+            padding: 14px;
+            border: 1px solid #EAEAEA;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .report-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--orange-primary);
+        }
+
+        .report-company {
+            font-size: 15px;
+            font-weight: 800;
+            color: #111;
+        }
+
+        .report-desc {
+            font-size: 13px;
+            color: #333;
+        }
+
+        .report-note {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .report-gps-pill {
+            font-size: 11.5px;
+            font-weight: 600;
+            color: #0F6E3E;
+            background: #ECFDF3;
+            padding: 6px 10px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .report-thumb {
+            width: 100%;
+            height: 155px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1px solid #E5E5E5;
+        }
+
+        .report-footer-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 4px;
+            flex-wrap: wrap;
+        }
+
+        .link-map-btn {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 6px 10px;
+            border-radius: 7px;
+            text-decoration: none;
+            background: #1F2937;
+            color: #FFF;
+        }
+
+        .link-map-btn.google {
+            background: var(--orange-primary);
+        }
+
+        .status-tag {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 9px;
+            border-radius: 999px;
+            margin-left: auto;
+            background: #FFFBEB;
+            color: #D97706;
+        }
+
+        .status-tag.verified {
+            background: #ECFDF5;
+            color: #059669;
+        }
+
+        /* =========================================================
+           TOAST NOTIFICATION (PENGGANTI ALERT)
+        ========================================================== */
+        .toast {
+            position: fixed;
+            top: calc(16px + var(--safe-top));
+            left: 50%;
+            transform: translateX(-50%) translateY(-130%);
+            width: calc(100% - 32px);
+            max-width: 400px;
+            background: #1F2937;
+            color: #FFFFFF;
+            padding: 13px 16px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+            z-index: 100;
+            transition: transform 0.25s ease;
+            text-align: center;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .toast.success {
+            background: #065F46;
+        }
+
+        .toast.error {
+            background: #991B1B;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="toast" class="toast" role="alert"></div>
+
+    <div class="app-shell">
+
+        <!-- =========================================================
+             HALAMAN 1: BERANDA (HOME - MAGHFIRA)
+        ========================================================== -->
+        <section id="page-home" class="page active">
+            
+            <!-- Header Brand dengan Logo Resmi PRIDHANA EKA -->
+            <header class="home-header">
+                <div class="brand-wrap">
+                    <svg class="brand-logo" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Pridhana Eka">
+                        <circle cx="100" cy="100" r="94" fill="#FFFFFF" stroke="#580000" stroke-width="5.5"/>
+                        <rect x="52" y="42" width="16" height="114" fill="#580000"/>
+                        <polygon points="58,69 113,42 170,69 113,96" fill="#580000"/>
+                        <polygon points="82,69 113,54 144,69 113,84" fill="#FFFFFF"/>
+                        <polygon points="100,69 113,62 126,69 113,76" fill="#580000"/>
+                        <path d="M89,99 C78,121 84,146 113,146 L157,146" fill="none" stroke="#580000" stroke-width="16" stroke-linecap="butt"/>
+                    </svg>
+                    <div>
+                        <div class="brand-title">PRIDHANA EKA</div>
+                        <div class="brand-subtitle">Attendance Apps</div>
+                    </div>
+                </div>
+                <div id="cloud-status-pill" class="sync-pill">
+                    <span class="sync-dot"></span>
+                    <span id="cloud-status-text">Online</span>
+                </div>
+            </header>
+
+            <!-- Banner Carousel 4 Slide -->
+            <div class="carousel-section">
+                <div id="carousel-content" class="carousel-card" onclick="nextSlide()"></div>
+                <div class="carousel-dots">
+                    <button type="button" class="dot active" onclick="goSlide(0)" aria-label="Slide 1"></button>
+                    <button type="button" class="dot" onclick="goSlide(1)" aria-label="Slide 2"></button>
+                    <button type="button" class="dot" onclick="goSlide(2)" aria-label="Slide 3"></button>
+                    <button type="button" class="dot" onclick="goSlide(3)" aria-label="Slide 4"></button>
+                </div>
+            </div>
+
+            <!-- Sapaan Karyawan (MAGHFIRA) -->
+            <div class="greeting-box">
+                <div id="greeting-time" class="greeting-sub">Selamat Pagi,</div>
+                <div id="home-user-name" class="greeting-name">MAGHFIRA</div>
+                <div class="greeting-info">Pengawasan yang efektif membantu menghindari pekerjaan yang tidak perlu</div>
+            </div>
+
+            <!-- Grid Menu 3 Ikon Kotak Oranye (#D15B11) -->
+            <div class="menu-container">
+                <div class="menu-grid">
+                    
+                    <!-- 1. ABSENSI -->
+                    <button type="button" class="menu-item" onclick="openAbsensiPage()">
+                        <div class="menu-icon-box">
+                            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FDE047" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"/>
+                            </svg>
+                        </div>
+                        <span class="menu-label">ABSENSI</span>
+                    </button>
+
+                    <!-- 2. LAPORAN ONSITE -->
+                    <button type="button" class="menu-item" onclick="openOnsiteModal()">
+                        <div class="menu-icon-box">
+                            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FDE047" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                            </svg>
+                        </div>
+                        <span class="menu-label">LAPORAN<br>ONSITE</span>
+                    </button>
+
+                    <!-- 3. IZIN / CUTI -->
+                    <button type="button" class="menu-item" onclick="openIzinPage()">
+                        <div class="menu-icon-box">
+                            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FDE047" stroke-width="2">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                <line x1="16" y1="2" x2="16" y2="6"/>
+                                <line x1="8" y1="2" x2="8" y2="6"/>
+                                <line x1="3" y1="10" x2="21" y2="10"/>
+                            </svg>
+                        </div>
+                        <span class="menu-label">IZIN / CUTI</span>
+                    </button>
+
+                </div>
+            </div>
+
+            <!-- Bottom Navigation Bar (#7C3608) -->
+            <nav class="bottom-nav">
+                <button type="button" class="nav-btn active" onclick="showPage('page-home')">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                    </svg>
+                    <span>Beranda</span>
+                </button>
+                <button type="button" class="nav-btn" onclick="shareApp()">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+                    </svg>
+                    <span>Bagikan</span>
+                </button>
+                <button type="button" class="nav-btn" onclick="showPage('page-profile')">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                    </svg>
+                    <span>Profil</span>
+                </button>
+            </nav>
+        </section>
+
+        <!-- =========================================================
+             HALAMAN 2: FORM LAPORAN ONSITE (LAPORAN BARU)
+        ========================================================== -->
+        <section id="page-form" class="page">
+            <header class="subpage-header">
+                <button type="button" class="back-btn" onclick="showPage('page-home')" aria-label="Kembali">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FDE047" stroke-width="2.6">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                    </svg>
+                </button>
+                <h1 class="subpage-title">LAPORAN ONSITE</h1>
+                <div style="width: 40px;"></div>
+            </header>
+
+            <form id="onsite-form" class="form-body" onsubmit="submitReport(event)">
+                
+                <!-- Tgl. Laporan (TERKUNCI PENUH) -->
+                <div class="field-group">
+                    <label class="field-label" for="field-tanggal">Tgl.Laporan</label>
+                    <div class="input-box locked">
+                        <input type="text" id="field-tanggal" readonly tabindex="-1" aria-readonly="true" value="09/12/2026">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="#D15B11" style="flex-shrink:0;">
+                            <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 002 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2zm-7 5h5v5h-5v-5z"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Jam Laporan (TERKUNCI PENUH) -->
+                <div class="field-group">
+                    <label class="field-label" for="field-jam">Jam Laporan</label>
+                    <div class="input-box locked">
+                        <input type="text" id="field-jam" readonly tabindex="-1" aria-readonly="true" value="16:51">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D15B11" stroke-width="2.3" style="flex-shrink:0;">
+                            <circle cx="12" cy="12" r="9"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Lokasi GPS (TERKUNCI PENUH & BERSIH) -->
+                <div class="field-group">
+                    <label class="field-label" for="field-gps">Lokasi GPS</label>
+                    <div class="input-box locked">
+                        <input type="text" id="field-gps" readonly tabindex="-1" aria-readonly="true" placeholder="Mencari koordinat...">
+                        <input type="hidden" id="field-lat" value="">
+                        <input type="hidden" id="field-lng" value="">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="#D15B11" style="flex-shrink:0;">
+                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Nama Perusahaan -->
+                <div class="field-group">
+                    <label class="field-label" for="field-perusahaan">Nama Perusahaan</label>
+                    <div class="input-box">
+                        <input type="text" id="field-perusahaan" required placeholder="NAMA PERUSAHAAN" autocomplete="off">
+                    </div>
+                </div>
+
+                <!-- Deskripsi Pekerjaan -->
+                <div class="field-group">
+                    <label class="field-label" for="field-deskripsi">Deskripsi Pekerjaan</label>
+                    <div class="input-box">
+                        <input type="text" id="field-deskripsi" required placeholder="DESKRIPSI PEKERJAAN" autocomplete="off">
+                    </div>
+                </div>
+
+                <!-- Keterangan -->
+                <div class="field-group">
+                    <label class="field-label" for="field-keterangan">Keterangan</label>
+                    <div class="input-box">
+                        <input type="text" id="field-keterangan" placeholder="KETERANGAN" autocomplete="off">
+                    </div>
+                </div>
+
+                <!-- Kotak Ambil Foto (Kamera Langsung Tanpa Galeri) -->
+                <div class="field-group">
+                    <input type="file" id="input-cam" accept="image/*" capture="environment" class="hidden" onchange="processPhotoFile(event)">
+
+                    <div id="photo-dropzone" class="photo-dropzone" onclick="triggerCamera()">
+                        <svg width="56" height="56" viewBox="0 0 24 24" fill="#B8B8B8">
+                            <path d="M9 3L7.17 5H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2h-3.17L15 3H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.65 0-3 1.35-3 3s1.35 3 3 3 3-1.35 3-3-1.35-3-3-3z"/>
+                        </svg>
+                        <span style="font-size:13.5px; font-weight:700; color:#D15B11; margin-top:4px;">Ambil Foto</span>
+                    </div>
+
+                    <div id="photo-preview-box" class="photo-preview-box">
+                        <img id="photo-preview-img" src="" alt="Foto Laporan">
+                        <div class="photo-preview-actions">
+                            <button type="button" class="btn-chip-orange" onclick="triggerCamera()">Ganti Foto</button>
+                            <button type="button" class="btn-chip-red" onclick="clearPhoto()">Hapus</button>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" id="btn-submit-report" class="btn-submit-main">SIMPAN</button>
+            </form>
+        </section>
+
+        <!-- =========================================================
+             HALAMAN 3: RIWAYAT LAPORAN ONSITE (DENGAN EKSPOR CSV)
+        ========================================================== -->
+        <section id="page-history" class="page">
+            <header class="subpage-header">
+                <button type="button" class="back-btn" onclick="showPage('page-home')" aria-label="Kembali">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FDE047" stroke-width="2.6">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                    </svg>
+                </button>
+                <h1 class="subpage-title">RIWAYAT LAPORAN</h1>
+                <button type="button" class="export-header-btn" onclick="exportUserHistoryCSV()" aria-label="Ekspor CSV">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                        <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                        <polyline points="7 10 12 15 17 10"/>
+                        <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                    <span>CSV</span>
+                </button>
+            </header>
+
+            <div id="history-container" class="history-list"></div>
+        </section>
+
+        <!-- =========================================================
+             HALAMAN 4: ABSENSI HARIAN
+        ========================================================== -->
+        <section id="page-absensi" class="page">
+            <header class="subpage-header">
+                <button type="button" class="back-btn" onclick="showPage('page-home')" aria-label="Kembali">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FDE047" stroke-width="2.6">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                    </svg>
+                </button>
+                <h1 class="subpage-title">ABSENSI HARIAN</h1>
+                <div style="width: 40px;"></div>
+            </header>
+
+            <div class="form-body">
+                <div style="background:#F8F8F8; padding:20px; border-radius:16px; border:1px solid #EAEAEA; text-align:center;">
+                    <div style="font-size:13px; color:#666;">Waktu Perangkat Saat Ini</div>
+                    <div id="absensi-live-clock" style="font-size:34px; font-weight:800; color:#D15B11; margin:6px 0;">16:51 WIB</div>
+                    <div id="absensi-gps-display" style="font-size:12px; color:#065F46; font-weight:600; margin-bottom:14px;">📍 Mendeteksi lokasi GPS...</div>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                        <button type="button" class="btn-submit-main" style="margin-top:0; background:#059669;" onclick="recordAttendance('MASUK')">CHECK IN</button>
+                        <button type="button" class="btn-submit-main" style="margin-top:0; background:#D15B11;" onclick="recordAttendance('PULANG')">CHECK OUT</button>
+                    </div>
+                </div>
+
+                <div style="font-size:13px; font-weight:800; color:#333; margin-top:6px;">Catatan Absensi MAGHFIRA</div>
+                <div id="absensi-history-list" style="display:flex; flex-direction:column; gap:10px;"></div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             HALAMAN 5: PENGAJUAN IZIN / CUTI
+        ========================================================== -->
+        <section id="page-izin" class="page">
+            <header class="subpage-header">
+                <button type="button" class="back-btn" onclick="showPage('page-home')" aria-label="Kembali">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FDE047" stroke-width="2.6">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                    </svg>
+                </button>
+                <h1 class="subpage-title">IZIN / CUTI</h1>
+                <div style="width: 40px;"></div>
+            </header>
+
+            <form class="form-body" onsubmit="submitIzin(event)">
+                <div class="field-group">
+                    <label class="field-label" for="izin-jenis">Jenis Pengajuan</label>
+                    <div class="input-box">
+                        <select id="izin-jenis">
+                            <option value="Cuti Tahunan">Cuti Tahunan</option>
+                            <option value="Izin Sakit">Izin Sakit</option>
+                            <option value="Dinas Luar Kota">Dinas Luar Kota</option>
+                            <option value="Izin Keperluan Keluarga">Izin Keperluan Keluarga</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label" for="izin-periode">Tanggal Mulai - Selesai</label>
+                    <div class="input-box">
+                        <input type="text" id="izin-periode" required placeholder="Contoh: 14/12/2026 - 15/12/2026">
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label" for="izin-alasan">Alasan Pengajuan</label>
+                    <div class="input-box">
+                        <input type="text" id="izin-alasan" required placeholder="Tulis alasan singkat...">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit-main">KIRIM PENGAJUAN</button>
+
+                <div style="font-size:13px; font-weight:800; color:#333; margin-top:10px;">Status Pengajuan MAGHFIRA</div>
+                <div id="izin-history-list" style="display:flex; flex-direction:column; gap:10px;"></div>
+            </form>
+        </section>
+
+        <!-- =========================================================
+             HALAMAN 6: PROFIL KARYAWAN (MAGHFIRA - PE-002)
+        ========================================================== -->
+        <section id="page-profile" class="page">
+            <header class="subpage-header">
+                <button type="button" class="back-btn" onclick="showPage('page-home')" aria-label="Kembali">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FDE047" stroke-width="2.6">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                    </svg>
+                </button>
+                <h1 class="subpage-title">PROFIL KARYAWAN</h1>
+                <div style="width:40px;"></div>
+            </header>
+
+            <div class="form-body">
+                <div style="display:flex; flex-direction:column; align-items:center; padding:12px 0;">
+                    <div style="width:74px; height:74px; border-radius:50%; background:#580000; color:#FFF; font-size:26px; font-weight:800; display:flex; align-items:center; justify-content:center;">MG</div>
+                    <div id="profile-display-name" style="font-size:16px; font-weight:800; margin-top:10px;">MAGHFIRA</div>
+                    <div style="font-size:12px; color:#666;">PT. PRIDHANA EKA • CS Engineer (PE-002)</div>
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label" for="edit-profile-id">ID Karyawan</label>
+                    <div class="input-box locked">
+                        <input type="text" id="edit-profile-id" readonly tabindex="-1" value="PE-002">
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label" for="edit-profile-role">Jabatan</label>
+                    <div class="input-box locked">
+                        <input type="text" id="edit-profile-role" readonly tabindex="-1" value="CS Engineer">
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label" for="edit-profile-name">Nama Teknisi</label>
+                    <div class="input-box">
+                        <input type="text" id="edit-profile-name" value="MAGHFIRA">
+                    </div>
+                </div>
+
+                <button type="button" class="btn-submit-main" onclick="saveProfileName()">SIMPAN PROFIL</button>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- =========================================================
+         MODAL POP-UP LAPORAN ONSITE (LAPORAN BARU & RIWAYAT LAPORAN)
+    ========================================================== -->
+    <div id="onsite-modal" class="modal-backdrop" onclick="closeOnsiteModal(event)">
+        <div class="modal-card" onclick="event.stopPropagation()">
+            <div class="modal-title">LAPORAN ONSITE</div>
+
+            <button type="button" class="modal-action-btn" onclick="startNewReport()">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="#FDE047" style="flex-shrink:0;">
+                    <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1.003 1.003 0 000-1.42l-2.34-2.34a1.003 1.003 0 00-1.42 0l-1.83 1.83 3.75 3.75 1.84-1.82z"/>
+                </svg>
+                <span>LAPORAN BARU</span>
+            </button>
+
+            <button type="button" class="modal-action-btn" onclick="openHistoryPage()">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="#FDE047" style="flex-shrink:0;">
+                    <path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+                </svg>
+                <span>RIWAYAT LAPORAN</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         SINKRONISASI GOOGLE SHEETS (APPS SCRIPT) + LOCAL FALLBACK
+    ========================================================== -->
+    <script>
+        var GOOGLE_SHEETS_API_URL = 'https://script.google.com/macros/s/AKfycbxECREYJOYW7ySPXi0SoKz3veI6tJTIDwKQVKj2d68g1fyJcXUk-GHZ36CzY05DfVvj/exec';
+        var TECH_EMP_ID = 'PE-002';
+
+        function setSyncStatusUI(isOnline, label) {
+            var pill = document.getElementById('cloud-status-pill');
+            var text = document.getElementById('cloud-status-text');
+            if (text) text.textContent = label;
+            if (pill) {
+                pill.style.background = isOnline ? '#ECFDF5' : '#FFF7ED';
+                pill.style.color = isOnline ? '#065F46' : '#9A3412';
+                pill.style.borderColor = isOnline ? '#A7F3D0' : '#FED7AA';
+            }
+            var dot = pill ? pill.querySelector('.sync-dot') : null;
+            if (dot) dot.style.background = isOnline ? '#10B981' : '#F97316';
+        }
+
+        window.sheetsSync = {
+            url: GOOGLE_SHEETS_API_URL,
+            postData: async function(payload) {
+                if (!this.url) return { ok: false, reason: 'no-url' };
+                try {
+                    await fetch(this.url, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify(payload)
+                    });
+                    setSyncStatusUI(true, 'Sheets Sync');
+                    return { ok: true };
+                } catch (err) {
+                    setSyncStatusUI(false, 'Lokal (Offline)');
+                    return { ok: false };
+                }
+            },
+            pullLatest: async function() {
+                if (!this.url || (typeof navigator !== 'undefined' && navigator.onLine === false)) {
+                    setSyncStatusUI(false, 'Lokal (Offline)');
+                    return null;
+                }
+                try {
+                    var sep = this.url.indexOf('?') === -1 ? '?' : '&';
+                    var res = await fetch(this.url + sep + 'action=getAll&_t=' + Date.now(), {
+                        method: 'GET',
+                        cache: 'no-store'
+                    });
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    var json = await res.json();
+                    if (json && json.status === 'ok') {
+                        setSyncStatusUI(true, 'Sheets Sync');
+                        return json;
+                    }
+                    return null;
+                } catch (err) {
+                    setSyncStatusUI(false, 'Lokal (Fallback)');
+                    return null;
+                }
+            }
+        };
+    </script>
+
+    <!-- =========================================================
+         LOGIKA UTAMA APLIKASI TEKNISI MAGHFIRA (100% TAHAN ERROR)
+    ========================================================== -->
+    <script>
+        var DEFAULT_TECH_NAME = 'MAGHFIRA';
+        var KEY_ONSITE = 'pe_onsite_reports_v3';
+        var KEY_REPORTS_RESET_TS = 'pe_onsite_reset_ts_v1';
+        var KEY_ATTENDANCE = 'pe_attendance_logs_v2';
+        var KEY_LEAVES = 'pe_leave_requests_v2';
+        var KEY_USER = 'pe_user_name_maghfira_v1';
+
+        function getResetCutoffTs() {
+            var v = parseInt(safeGet(KEY_REPORTS_RESET_TS) || '0', 10);
+            return isNaN(v) ? 0 : v;
+        }
+        function getReportTs(idStr, rawTs) {
+            if (typeof rawTs === 'number' && rawTs > 0) return rawTs;
+            if (rawTs) {
+                var p = Date.parse(String(rawTs));
+                if (!isNaN(p) && p > 0) return p;
+            }
+            var m = String(idStr || '').match(/(\d{12,15})/);
+            return (m && m[1]) ? (parseInt(m[1], 10) || 0) : 0;
+        }
+
+        var syncChannel = null;
+        try {
+            if (typeof BroadcastChannel !== 'undefined') {
+                syncChannel = new BroadcastChannel('pridhana_eka_sync_channel');
+                syncChannel.onmessage = function(ev) {
+                    if (ev && ev.data && ev.data.resetReportsAt) {
+                        safeSet(KEY_REPORTS_RESET_TS, String(ev.data.resetReportsAt));
+                        saveReportsLocal([]);
+                        if (document.getElementById('page-history').classList.contains('active')) {
+                            renderHistoryList();
+                        }
+                    }
+                };
+            }
+        } catch (e) {}
+        function notifyOtherTabs() {
+            try { if (syncChannel) syncChannel.postMessage({ updatedAt: Date.now() }); } catch (e) {}
+        }
+
+        var memoryFallback = {};
+        function safeGet(k) {
+            try { return window.localStorage.getItem(k); } catch (e) { return memoryFallback[k] || null; }
+        }
+        function safeSet(k, v) {
+            try { window.localStorage.setItem(k, v); return true; } catch (e) { memoryFallback[k] = v; return false; }
+        }
+
+        var currentPhotoData = '';
+        var currentSlide = 0;
+
+        var slides = [
+            { type: 'fujifilm' },
+            {
+                type: 'info',
+                pill: 'LAPORAN ONSITE',
+                title: 'Kunjungan Teknisi Lapangan',
+                desc: 'Tanggal, jam, dan titik koordinat GPS dikunci secara otomatis saat Anda membuka formulir laporan.'
+            },
+            {
+                type: 'info',
+                pill: 'SINKRONISASI ADMIN',
+                title: 'Terkoneksi Real-Time ke Kantor',
+                desc: 'Setiap laporan dan foto bukti lapangan langsung terkirim ke dashboard monitoring Admin PRIDHANA EKA.'
+            },
+            {
+                type: 'info',
+                pill: 'PRIDHANA EKA',
+                title: 'Standar Operasional Teknisi',
+                desc: 'Pengawasan yang efektif membantu menghindari pekerjaan yang tidak perlu.'
+            }
+        ];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            if (window.location.hash !== '#/teknisi/maghfira') {
+                try { history.replaceState(null, '', './index-maghfira.html#/teknisi/maghfira'); } catch (e) {}
+            }
+            initUserProfile();
+            renderSlide(0);
+            updateLiveTime();
+            setInterval(updateLiveTime, 10000);
+            syncFromGoogleSheets();
+            setInterval(syncFromGoogleSheets, 20000);
+        });
+
+        function getActiveUserName() {
+            return safeGet(KEY_USER) || DEFAULT_TECH_NAME;
+        }
+
+        function initUserProfile() {
+            var name = getActiveUserName();
+            document.getElementById('home-user-name').textContent = name;
+            document.getElementById('profile-display-name').textContent = name;
+            document.getElementById('edit-profile-name').value = name;
+        }
+
+        function saveProfileName() {
+            var val = document.getElementById('edit-profile-name').value.trim().toUpperCase();
+            if (!val) {
+                showToast('Nama teknisi tidak boleh kosong', 'error');
+                return;
+            }
+            safeSet(KEY_USER, val);
+            initUserProfile();
+            showToast('Profil berhasil disimpan', 'success');
+            showPage('page-home');
+        }
+
+        function updateLiveTime() {
+            var now = new Date();
+            var h = now.getHours();
+            var m = String(now.getMinutes()).padStart(2, '0');
+            var hh = String(h).padStart(2, '0');
+
+            var greet = 'Selamat Pagi,';
+            if (h >= 11 && h < 15) greet = 'Selamat Siang,';
+            else if (h >= 15 && h < 18) greet = 'Selamat Sore,';
+            else if (h >= 18 || h < 4) greet = 'Selamat Malam,';
+
+            var greetEl = document.getElementById('greeting-time');
+            if (greetEl) greetEl.textContent = greet;
+
+            var absClock = document.getElementById('absensi-live-clock');
+            if (absClock) absClock.textContent = hh + ':' + m + ' WIB';
+        }
+
+        /* =========================================================
+           CAROUSEL 4 SLIDE
+        ========================================================== */
+        function renderSlide(idx) {
+            currentSlide = idx;
+            var box = document.getElementById('carousel-content');
+            var item = slides[idx];
+
+            if (item.type === 'fujifilm') {
+                box.innerHTML =
+                    '<div>' +
+                        '<div class="fujifilm-wordmark">FUJ<span>I</span>FILM</div>' +
+                        '<div class="fujifilm-tagline">Value from Innovation</div>' +
+                    '</div>' +
+                    '<div class="wako-badge">Wako</div>';
+            } else {
+                box.innerHTML =
+                    '<div class="slide-banner-alt">' +
+                        '<span class="slide-pill">' + item.pill + '</span>' +
+                        '<div class="slide-heading">' + item.title + '</div>' +
+                        '<div class="slide-desc">' + item.desc + '</div>' +
+                    '</div>';
+            }
+
+            var dots = document.querySelectorAll('.dot');
+            for (var i = 0; i < dots.length; i++) {
+                dots[i].classList.toggle('active', i === idx);
+            }
+        }
+
+        function goSlide(idx) { renderSlide(idx); }
+        function nextSlide() { renderSlide((currentSlide + 1) % slides.length); }
+
+        /* =========================================================
+           NAVIGASI HALAMAN & MODAL
+        ========================================================== */
+        function showPage(pageId) {
+            var pages = document.querySelectorAll('.page');
+            for (var i = 0; i < pages.length; i++) {
+                pages[i].classList.remove('active');
+            }
+            var target = document.getElementById(pageId);
+            if (target) {
+                target.classList.add('active');
+                window.scrollTo(0, 0);
+            }
+        }
+
+        function openOnsiteModal() {
+            document.getElementById('onsite-modal').classList.add('open');
+        }
+
+        function closeOnsiteModal(e) {
+            if (!e || e.target.id === 'onsite-modal') {
+                document.getElementById('onsite-modal').classList.remove('open');
+            }
+        }
+
+        function startNewReport() {
+            closeOnsiteModal();
+            prepareLockedFields();
+            showPage('page-form');
+        }
+
+        function openHistoryPage() {
+            closeOnsiteModal();
+            renderHistoryList();
+            showPage('page-history');
+        }
+
+        /* =========================================================
+           PENGUNCIAN TGL.LAPORAN, JAM LAPORAN & LOKASI GPS
+        ========================================================== */
+        var KEY_LAST_GPS = 'pe_last_known_gps_v1';
+        var DEFAULT_BANDUNG_LAT = '-6.934469';
+        var DEFAULT_BANDUNG_LNG = '107.721458';
+
+        function applyLockedFallbackGPS(gpsEl, latEl, lngEl) {
+            var lat = DEFAULT_BANDUNG_LAT;
+            var lng = DEFAULT_BANDUNG_LNG;
+            try {
+                var saved = JSON.parse(safeGet(KEY_LAST_GPS) || 'null');
+                if (saved && saved.lat && saved.lng) {
+                    lat = saved.lat;
+                    lng = saved.lng;
+                }
+            } catch (e) {}
+            latEl.value = lat;
+            lngEl.value = lng;
+            gpsEl.value = lat + ', ' + lng;
+        }
+
+        function prepareLockedFields() {
+            var now = new Date();
+            var dd = String(now.getDate()).padStart(2, '0');
+            var mm = String(now.getMonth() + 1).padStart(2, '0');
+            var yyyy = now.getFullYear();
+            var hh = String(now.getHours()).padStart(2, '0');
+            var min = String(now.getMinutes()).padStart(2, '0');
+
+            document.getElementById('field-tanggal').value = dd + '/' + mm + '/' + yyyy;
+            document.getElementById('field-jam').value = hh + ':' + min;
+            document.getElementById('field-perusahaan').value = '';
+            document.getElementById('field-deskripsi').value = '';
+            document.getElementById('field-keterangan').value = '';
+            clearPhoto();
+
+            lockRealTimeGPS();
+        }
+
+        function lockRealTimeGPS() {
+            var gpsEl = document.getElementById('field-gps');
+            var latEl = document.getElementById('field-lat');
+            var lngEl = document.getElementById('field-lng');
+
+            gpsEl.value = 'Mencari koordinat...';
+            latEl.value = '';
+            lngEl.value = '';
+
+            if (!navigator || !navigator.geolocation) {
+                applyLockedFallbackGPS(gpsEl, latEl, lngEl);
+                return;
+            }
+
+            try {
+                navigator.geolocation.getCurrentPosition(
+                    function(pos) {
+                        var lat = pos.coords.latitude.toFixed(6);
+                        var lng = pos.coords.longitude.toFixed(6);
+                        latEl.value = lat;
+                        lngEl.value = lng;
+                        gpsEl.value = lat + ', ' + lng;
+                        safeSet(KEY_LAST_GPS, JSON.stringify({ lat: lat, lng: lng }));
+                    },
+                    function() {
+                        applyLockedFallbackGPS(gpsEl, latEl, lngEl);
+                    },
+                    { enableHighAccuracy: true, timeout: 8000, maximumAge: 30000 }
+                );
+            } catch (e) {
+                applyLockedFallbackGPS(gpsEl, latEl, lngEl);
+            }
+        }
+
+        /* =========================================================
+           KAMERA LANGSUNG & KOMPRESI FOTO OTOMATIS (HTML5 CANVAS)
+        ========================================================== */
+        function triggerCamera() {
+            var cam = document.getElementById('input-cam');
+            if (cam) cam.click();
+        }
+
+        function processPhotoFile(event) {
+            var files = event.target && event.target.files;
+            if (!files || !files[0]) return;
+
+            var reader = new FileReader();
+            reader.onload = function(e) {
+                var img = new Image();
+                img.onload = function() {
+                    try {
+                        var canvas = document.createElement('canvas');
+                        var maxW = 720;
+                        var w = img.width;
+                        var h = img.height;
+
+                        if (w > maxW) {
+                            h = Math.round((h * maxW) / w);
+                            w = maxW;
+                        }
+                        canvas.width = w;
+                        canvas.height = h;
+                        var ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, w, h);
+
+                        currentPhotoData = canvas.toDataURL('image/jpeg', 0.6);
+                    } catch (err) {
+                        currentPhotoData = e.target.result;
+                    }
+
+                    document.getElementById('photo-preview-img').src = currentPhotoData;
+                    document.getElementById('photo-dropzone').style.display = 'none';
+                    document.getElementById('photo-preview-box').style.display = 'block';
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(files[0]);
+        }
+
+        function clearPhoto() {
+            currentPhotoData = '';
+            var cam = document.getElementById('input-cam');
+            if (cam) cam.value = '';
+            document.getElementById('photo-preview-img').src = '';
+            document.getElementById('photo-preview-box').style.display = 'none';
+            document.getElementById('photo-dropzone').style.display = 'flex';
+        }
+
+        /* =========================================================
+           SIMPAN, SINKRONISASI & EKSPOR CSV LAPORAN ONSITE
+        ========================================================== */
+        function getReportsLocal() {
+            try {
+                var cutoff = getResetCutoffTs();
+                var arr = JSON.parse(safeGet(KEY_ONSITE) || '[]');
+                return cutoff ? arr.filter(function(r) { return r && getReportTs(r.id, r.createdAt) > cutoff; }) : arr;
+            } catch (e) { return []; }
+        }
+        function saveReportsLocal(list) {
+            return safeSet(KEY_ONSITE, JSON.stringify(list));
+        }
+
+        function normalizeSheetReport(row) {
+            if (!row || !row.id) return null;
+            var gpsStr = String(row.gps || '-');
+            var lat = row.lat || '';
+            var lng = row.lng || '';
+            if ((!lat || !lng) && gpsStr.indexOf(',') > -1) {
+                var parts = gpsStr.split(',');
+                lat = parts[0].trim();
+                lng = parts[1].trim();
+            }
+            return {
+                id: String(row.id),
+                createdAt: row.timestamp ? Date.parse(row.timestamp) || Date.now() : Date.now(),
+                tanggal: String(row.tanggal || ''),
+                jam: String(row.jam || ''),
+                gps: gpsStr,
+                lat: lat,
+                lng: lng,
+                perusahaan: String(row.perusahaan || ''),
+                deskripsi: String(row.deskripsi || ''),
+                keterangan: String(row.keterangan || '-'),
+                foto: String(row.foto_url || row.foto || ''),
+                petugas: String(row.teknisi || row.petugas || DEFAULT_TECH_NAME).toUpperCase(),
+                status: String(row.status || 'Menunggu'),
+                adminNote: String(row.catatan_admin || row.adminNote || '')
+            };
+        }
+
+        async function syncFromGoogleSheets() {
+            if (!window.sheetsSync || typeof window.sheetsSync.pullLatest !== 'function') return;
+            var data = await window.sheetsSync.pullLatest();
+            if (!data) return;
+
+            try {
+                if (Array.isArray(data.laporan_onsite)) {
+                    var cutoff = getResetCutoffTs();
+                    var localRep = getReportsLocal();
+                    var repMap = {};
+                    var mergedRep = [];
+                    data.laporan_onsite.map(normalizeSheetReport).forEach(function(item) {
+                        if (!item || !item.id) return;
+                        if (cutoff && getReportTs(item.id, item.createdAt) <= cutoff) return;
+                        repMap[item.id] = item;
+                        mergedRep.push(item);
+                    });
+                    localRep.forEach(function(lr) {
+                        if (!lr || !lr.id) return;
+                        if (cutoff && getReportTs(lr.id, lr.createdAt) <= cutoff) return;
+                        if (!repMap[lr.id]) {
+                            repMap[lr.id] = lr;
+                            mergedRep.push(lr);
+                        } else if (repMap[lr.id] && !repMap[lr.id].foto && lr.foto) {
+                            repMap[lr.id].foto = lr.foto;
+                        }
+                    });
+                    mergedRep.sort(function(a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
+                    saveReportsLocal(mergedRep);
+                    if (document.getElementById('page-history').classList.contains('active')) {
+                        renderHistoryList();
+                    }
+                }
+
+                if (Array.isArray(data.izin_cuti)) {
+                    var localLeaves = [];
+                    try { localLeaves = JSON.parse(safeGet(KEY_LEAVES) || '[]'); } catch (e) {}
+                    var leaveMap = {};
+                    var mergedLeaves = [];
+                    data.izin_cuti.map(function(lv) {
+                        if (!lv || !lv.id) return null;
+                        var periode = lv.periode || ((lv.mulai || '') + (lv.selesai ? ' - ' + lv.selesai : ''));
+                        return {
+                            id: String(lv.id),
+                            nama: String(lv.teknisi || lv.nama || DEFAULT_TECH_NAME).toUpperCase(),
+                            jenis: String(lv.jenis || 'Izin'),
+                            periode: periode,
+                            alasan: String(lv.alasan || ''),
+                            status: String(lv.status || 'Menunggu')
+                        };
+                    }).concat(localLeaves).forEach(function(item) {
+                        if (item && item.id && !leaveMap[item.id]) {
+                            leaveMap[item.id] = true;
+                            mergedLeaves.push(item);
+                        }
+                    });
+                    safeSet(KEY_LEAVES, JSON.stringify(mergedLeaves));
+                    if (document.getElementById('page-izin').classList.contains('active')) {
+                        renderIzinList();
+                    }
+                }
+            } catch (err) {}
+        }
+
+        async function submitReport(event) {
+            event.preventDefault();
+            var btn = document.getElementById('btn-submit-report');
+            btn.disabled = true;
+            btn.textContent = 'MENYIMPAN...';
+
+            var tanggal = document.getElementById('field-tanggal').value;
+            var jam = document.getElementById('field-jam').value;
+            var gps = document.getElementById('field-gps').value;
+            var lat = document.getElementById('field-lat').value;
+            var lng = document.getElementById('field-lng').value;
+            var perusahaan = document.getElementById('field-perusahaan').value.trim().toUpperCase();
+            var deskripsi = document.getElementById('field-deskripsi').value.trim();
+            var keterangan = document.getElementById('field-keterangan').value.trim();
+
+            var newReport = {
+                id: 'RPT-' + Date.now(),
+                createdAt: Date.now(),
+                tanggal: tanggal,
+                jam: jam,
+                gps: gps || '-',
+                lat: lat,
+                lng: lng,
+                perusahaan: perusahaan,
+                deskripsi: deskripsi,
+                keterangan: keterangan || '-',
+                foto: currentPhotoData,
+                petugas: getActiveUserName(),
+                status: 'Menunggu',
+                adminNote: ''
+            };
+
+            var list = getReportsLocal();
+            list.unshift(newReport);
+            var ok = saveReportsLocal(list);
+            if (!ok && newReport.foto) {
+                newReport.foto = '';
+                list[0] = newReport;
+                saveReportsLocal(list);
+            }
+            notifyOtherTabs();
+
+            var syncRes = { ok: false };
+            if (window.sheetsSync && typeof window.sheetsSync.postData === 'function') {
+                syncRes = await window.sheetsSync.postData({
+                    type: 'laporan_onsite',
+                    data: {
+                        id: newReport.id,
+                        tanggal: newReport.tanggal,
+                        jam: newReport.jam,
+                        teknisi: newReport.petugas,
+                        id_teknisi: TECH_EMP_ID,
+                        perusahaan: newReport.perusahaan,
+                        deskripsi: newReport.deskripsi,
+                        keterangan: newReport.keterangan,
+                        gps: newReport.gps,
+                        lat: newReport.lat,
+                        lng: newReport.lng,
+                        status: newReport.status,
+                        catatan_admin: newReport.adminNote,
+                        foto_url: newReport.foto
+                    }
+                });
+            }
+
+            btn.disabled = false;
+            btn.textContent = 'SIMPAN';
+            showToast(syncRes && syncRes.ok ? 'Laporan Onsite tersimpan & terkirim ke Google Sheets!' : 'Laporan Onsite tersimpan di perangkat!', 'success');
+            renderHistoryList();
+            showPage('page-history');
+        }
+
+        function getUserReports() {
+            var user = getActiveUserName();
+            return getReportsLocal().filter(function(r) {
+                return (r.petugas || '').toUpperCase() === user;
+            });
+        }
+
+        function renderHistoryList() {
+            var container = document.getElementById('history-container');
+            var list = getUserReports();
+
+            if (list.length === 0) {
+                container.innerHTML =
+                    '<div style="text-align:center; padding:40px 20px; color:#777; font-size:13.5px;">' +
+                        'Belum ada riwayat laporan onsite untuk ' + escapeHtml(getActiveUserName()) + '.' +
+                        '<button type="button" class="btn-submit-main" style="margin-top:16px;" onclick="startNewReport()">BUAT LAPORAN BARU</button>' +
+                    '</div>';
+                return;
+            }
+
+            var html = '';
+            for (var i = 0; i < list.length; i++) {
+                var r = list[i];
+                var hasCoords = r.lat && r.lng;
+                var appleUrl = hasCoords ? ('https://maps.apple.com/?ll=' + r.lat + ',' + r.lng + '&q=' + encodeURIComponent(r.perusahaan)) : '';
+                var googleUrl = hasCoords ? ('https://www.google.com/maps?q=' + r.lat + ',' + r.lng) : '';
+                var isVerified = r.status === 'Terverifikasi';
+
+                html +=
+                    '<div class="report-card">' +
+                        '<div class="report-card-top">' +
+                            '<span>' + escapeHtml(r.tanggal) + ' • ' + escapeHtml(r.jam) + ' WIB</span>' +
+                            '<span>' + escapeHtml(r.petugas) + '</span>' +
+                        '</div>' +
+                        '<div class="report-company">' + escapeHtml(r.perusahaan) + '</div>' +
+                        '<div class="report-desc">' + escapeHtml(r.deskripsi) + '</div>' +
+                        '<div class="report-note">Ket: ' + escapeHtml(r.keterangan) + '</div>' +
+                        '<div class="report-gps-pill"><span>📍 ' + escapeHtml(r.gps) + '</span></div>' +
+                        (r.foto ? '<img src="' + r.foto + '" class="report-thumb" alt="Foto Laporan">' : '') +
+                        (r.adminNote ? '<div style="font-size:11.5px; background:#F3F4F6; padding:7px 10px; border-radius:8px; color:#374151;"><strong>Catatan Admin:</strong> ' + escapeHtml(r.adminNote) + '</div>' : '') +
+                        '<div class="report-footer-actions">' +
+                            (hasCoords ? '<a href="' + appleUrl + '" target="_blank" rel="noopener" class="link-map-btn">Apple Maps</a>' : '') +
+                            (hasCoords ? '<a href="' + googleUrl + '" target="_blank" rel="noopener" class="link-map-btn google">Google Maps</a>' : '') +
+                            '<span class="status-tag ' + (isVerified ? 'verified' : '') + '">' + escapeHtml(r.status || 'Menunggu') + '</span>' +
+                        '</div>' +
+                    '</div>';
+            }
+            container.innerHTML = html;
+        }
+
+        function exportUserHistoryCSV() {
+            var list = getUserReports();
+            if (list.length === 0) {
+                showToast('Belum ada data laporan untuk diekspor ke CSV', 'error');
+                return;
+            }
+            var user = getActiveUserName();
+            var rows = ['Tanggal,Jam,Teknisi,Perusahaan,Deskripsi Pekerjaan,Keterangan,Koordinat GPS,Status,Catatan Admin'];
+            for (var i = 0; i < list.length; i++) {
+                var r = list[i];
+                rows.push([
+                    csvCell(r.tanggal),
+                    csvCell(r.jam),
+                    csvCell(r.petugas),
+                    csvCell(r.perusahaan),
+                    csvCell(r.deskripsi),
+                    csvCell(r.keterangan),
+                    csvCell(r.gps),
+                    csvCell(r.status || 'Menunggu'),
+                    csvCell(r.adminNote || '')
+                ].join(','));
+            }
+            var content = '\uFEFF' + rows.join('\n');
+            var blob = new Blob([content], { type: 'text/csv;charset=utf-8;' });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = 'Riwayat_Laporan_Onsite_' + user + '.csv';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('File CSV riwayat laporan berhasil diunduh', 'success');
+        }
+
+        function csvCell(val) {
+            return '"' + String(val || '').replace(/"/g, '""') + '"';
+        }
+
+        /* =========================================================
+           ABSENSI HARIAN (CHECK IN & CHECK OUT)
+        ========================================================== */
+        var currentAttGPS = '-6.934469, 107.721458';
+        function openAbsensiPage() {
+            updateLiveTime();
+            renderAbsensiList();
+            showPage('page-absensi');
+            var disp = document.getElementById('absensi-gps-display');
+            disp.textContent = '📍 Mendeteksi lokasi GPS...';
+            if (navigator && navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    function(pos) {
+                        currentAttGPS = pos.coords.latitude.toFixed(6) + ', ' + pos.coords.longitude.toFixed(6);
+                        disp.textContent = '📍 ' + currentAttGPS;
+                    },
+                    function() {
+                        disp.textContent = '📍 GPS Terkunci (' + currentAttGPS + ')';
+                    },
+                    { enableHighAccuracy: true, timeout: 7000 }
+                );
+            }
+        }
+
+        async function recordAttendance(type) {
+            var now = new Date();
+            var dd = String(now.getDate()).padStart(2, '0');
+            var mm = String(now.getMonth() + 1).padStart(2, '0');
+            var yyyy = now.getFullYear();
+            var hh = String(now.getHours()).padStart(2, '0');
+            var min = String(now.getMinutes()).padStart(2, '0');
+            var tgl = dd + '/' + mm + '/' + yyyy;
+            var jam = hh + ':' + min;
+            var user = getActiveUserName();
+
+            var logs = [];
+            try { logs = JSON.parse(safeGet(KEY_ATTENDANCE) || '[]'); } catch (e) {}
+
+            var entry = {
+                id: 'ATT-' + Date.now(),
+                tanggal: tgl,
+                nama: user,
+                jamMasuk: type === 'MASUK' ? jam : '08:00',
+                jamPulang: type === 'PULANG' ? (jam + ' WIB') : '-',
+                durasi: type === 'PULANG' ? 'Selesai Tugas' : 'Sedang Bertugas',
+                gps: currentAttGPS,
+                status: 'Hadir'
+            };
+
+            logs.unshift(entry);
+            safeSet(KEY_ATTENDANCE, JSON.stringify(logs));
+            notifyOtherTabs();
+
+            if (window.sheetsSync && typeof window.sheetsSync.postData === 'function') {
+                await window.sheetsSync.postData({
+                    type: 'absensi',
+                    data: {
+                        id: entry.id,
+                        tanggal: entry.tanggal,
+                        jam: jam,
+                        teknisi: entry.nama,
+                        id_teknisi: TECH_EMP_ID,
+                        jenis: type,
+                        jam_masuk: entry.jamMasuk,
+                        jam_pulang: entry.jamPulang,
+                        gps: entry.gps,
+                        status: entry.status
+                    }
+                });
+            }
+
+            renderAbsensiList();
+            showToast('Absensi ' + type + ' berhasil tercatat pukul ' + jam + ' WIB', 'success');
+        }
+
+        function renderAbsensiList() {
+            var logs = [];
+            try { logs = JSON.parse(safeGet(KEY_ATTENDANCE) || '[]'); } catch (e) {}
+            var user = getActiveUserName();
+            var mine = logs.filter(function(a) { return (a.nama || '').toUpperCase() === user; });
+            var el = document.getElementById('absensi-history-list');
+            if (mine.length === 0) {
+                el.innerHTML = '<div style="font-size:12.5px; color:#777;">Belum ada catatan absensi hari ini.</div>';
+                return;
+            }
+            el.innerHTML = mine.slice(0, 6).map(function(a) {
+                return '<div style="background:#F9FAFB; border:1px solid #EAEAEA; border-radius:11px; padding:11px 13px; font-size:12.5px;">' +
+                    '<div style="display:flex; justify-content:space-between; font-weight:700; color:#D15B11;"><span>' + escapeHtml(a.tanggal) + '</span><span>' + escapeHtml(a.status) + '</span></div>' +
+                    '<div style="margin-top:3px; color:#222;">Masuk: <strong>' + escapeHtml(a.jamMasuk) + '</strong> • Pulang: <strong>' + escapeHtml(a.jamPulang) + '</strong></div>' +
+                    '<div style="margin-top:2px; font-size:11px; color:#666;">📍 ' + escapeHtml(a.gps) + '</div>' +
+                '</div>';
+            }).join('');
+        }
+
+        /* =========================================================
+           PENGAJUAN IZIN / CUTI
+        ========================================================== */
+        function openIzinPage() {
+            renderIzinList();
+            showPage('page-izin');
+        }
+
+        async function submitIzin(e) {
+            e.preventDefault();
+            var jenis = document.getElementById('izin-jenis').value;
+            var periode = document.getElementById('izin-periode').value.trim();
+            var alasan = document.getElementById('izin-alasan').value.trim();
+            var user = getActiveUserName();
+
+            var parts = periode.split('-');
+            var mulai = parts[0] ? parts[0].trim() : periode;
+            var selesai = parts[1] ? parts[1].trim() : mulai;
+            var now = new Date();
+            var tglPengajuan = String(now.getDate()).padStart(2, '0') + '/' +
+                String(now.getMonth() + 1).padStart(2, '0') + '/' + now.getFullYear();
+
+            var newLeave = {
+                id: 'LV-' + Date.now(),
+                nama: user,
+                jenis: jenis,
+                periode: periode,
+                alasan: alasan,
+                status: 'Menunggu'
+            };
+
+            var list = [];
+            try { list = JSON.parse(safeGet(KEY_LEAVES) || '[]'); } catch (err) {}
+            list.unshift(newLeave);
+            safeSet(KEY_LEAVES, JSON.stringify(list));
+            notifyOtherTabs();
+
+            if (window.sheetsSync && typeof window.sheetsSync.postData === 'function') {
+                await window.sheetsSync.postData({
+                    type: 'izin_cuti',
+                    data: {
+                        id: newLeave.id,
+                        tanggal_pengajuan: tglPengajuan,
+                        mulai: mulai,
+                        selesai: selesai,
+                        teknisi: newLeave.nama,
+                        id_teknisi: TECH_EMP_ID,
+                        jenis: newLeave.jenis,
+                        alasan: newLeave.alasan,
+                        status: newLeave.status
+                    }
+                });
+            }
+
+            document.getElementById('izin-periode').value = '';
+            document.getElementById('izin-alasan').value = '';
+            renderIzinList();
+            showToast('Pengajuan ' + jenis + ' terkirim ke Google Sheets!', 'success');
+        }
+
+        function renderIzinList() {
+            var list = [];
+            try { list = JSON.parse(safeGet(KEY_LEAVES) || '[]'); } catch (e) {}
+            var user = getActiveUserName();
+            var mine = list.filter(function(l) { return (l.nama || '').toUpperCase() === user; });
+            var el = document.getElementById('izin-history-list');
+            if (mine.length === 0) {
+                el.innerHTML = '<div style="font-size:12.5px; color:#777;">Belum ada pengajuan izin/cuti.</div>';
+                return;
+            }
+            el.innerHTML = mine.map(function(l) {
+                var color = l.status === 'Disetujui' ? '#059669' : (l.status === 'Ditolak' ? '#DC2626' : '#D97706');
+                return '<div style="background:#F9FAFB; border:1px solid #EAEAEA; border-radius:11px; padding:11px 13px; font-size:12.5px;">' +
+                    '<div style="display:flex; justify-content:space-between; font-weight:700;"><span>' + escapeHtml(l.jenis) + '</span><span style="color:' + color + ';">' + escapeHtml(l.status) + '</span></div>' +
+                    '<div style="color:#444; margin-top:3px;">' + escapeHtml(l.periode) + '</div>' +
+                    '<div style="color:#666; font-size:11.5px; margin-top:2px;">' + escapeHtml(l.alasan) + '</div>' +
+                '</div>';
+            }).join('');
+        }
+
+        /* =========================================================
+           UTILITAS & TOAST
+        ========================================================== */
+        function escapeHtml(text) {
+            if (!text) return '';
+            return String(text)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function shareApp() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'PRIDHANA EKA - Attendance Apps (MAGHFIRA)',
+                    text: 'Aplikasi Absensi & Laporan Onsite Teknisi PRIDHANA EKA',
+                    url: window.location.href
+                }).catch(function() {});
+            } else {
+                showToast('Tautan aplikasi siap dibagikan', 'success');
+            }
+        }
+
+        var toastTimer = null;
+        function showToast(msg, type) {
+            var el = document.getElementById('toast');
+            el.textContent = msg;
+            el.className = 'toast show ' + (type || '');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(function() {
+                el.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
